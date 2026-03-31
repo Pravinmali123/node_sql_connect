@@ -1,10 +1,48 @@
 <h1>Form Page</h1>
 
-<form action="getdata">
-   Name:- <input type="text" name="name"> <br> <br>
-   Surname:- <input type="text" name="surname"> <br> <br>
-   Age:- <input type="number" name="age"> <br> <br>
-   My hobby:- <input type="text" name="hobby"> <br> <br>
-   Favorite food- <input type="text" name="food"> <br> <br>
-   <input type="submit" name="" id="">
+<form action="/getdata" method="GET">
+   <input type="hidden" name="id" value="<%= editid ? editid.id : '' %>">
+   
+   Name:- <input type="text" name="name"  value="<%= (editid) ? editid.Name : "" %>"> <br> <br>
+   Surname:- <input type="text" name="surname" value="<%= (editid) ? editid.Surname : "" %>"> <br> <br>
+   Age:- <input type="number" name="age"  value="<%= (editid) ? editid.Age : "" %>"> <br> <br>
+   My hobby:- <input type="text" name="hobby" value="<%= (editid) ? editid.Myhobby : "" %>"> <br> <br>
+   Favorite food- <input type="text" name="food" value="<%= (editid) ? editid.Favoritefood : "" %>"> <br> <br>
+   <input type="submit" name="" id=""> <br>
 </form>
+<form action="/searchdata" >
+  <input type="search" name="search" id="">
+  <input type="submit" value="Search">
+</form>
+<table border="1">
+   <tr>
+      <th>Name</th>
+      <th>Surname</th>
+      <th>Age</th>
+      <th>My Hobby</th>
+      <th>Fovarite Food</th>
+      <th>Delete</th>
+      <th>Edit</th>
+   </tr>
+   <tbody>
+      <%
+      alldata.map((i, index)=>{
+         %>
+         <tr>
+            <td><%= i.Name %></td>
+            <td><%= i.Surname %></td>
+            <td><%= i.Age %></td>
+            <td><%= i.Myhobby %></td>
+            <td><%= i.Favoritefood %></td>
+            <td>
+              <button><a href="/deletedata/<%= i.id %>">Delete</a></button>
+            </td>
+            <td>
+              <button><a href="/editdata/<%= i.id %>">Edit</a></button>
+            </td>
+         </tr>
+         <%
+      })
+      %>
+   </tbody>
+</table>
